@@ -7,14 +7,7 @@ return {
     },
     config = function()
       require('neo-tree').setup {
-        event_handlers = {
-          {
-            event = 'file_opened',
-            handler = function()
-              require('neo-tree.command').execute { action = 'show' }
-            end,
-          },
-        },
+        open_files_in_last_window = true,
         window = {
           position = 'left',
           width = 30,
@@ -51,7 +44,7 @@ return {
             hide_gitignored = false,
             hide_hidden = false,
           },
-          hijack_netrw_behavior = 'open_current',
+          hijack_netrw_behavior = 'open_default',
         },
       }
     end,

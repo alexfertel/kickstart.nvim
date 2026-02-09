@@ -28,7 +28,7 @@ vim.keymap.set('v', '<C-s>', '<C-c>:update<CR>', { silent = true, noremap = true
 vim.keymap.set('i', '<C-s>', '<C-o>:update<CR>', { silent = true, noremap = true, desc = 'Save file' })
 
 vim.keymap.set('n', 'yaa', '<cmd> %y+<CR>', { silent = true, noremap = true, desc = 'Copy whole file' })
-vim.keymap.set('n', '<leader>ntt', ':Neotree toggle<CR>', { silent = true, desc = 'Toggle neo-tree' })
+vim.keymap.set('n', '<leader>ntt', '<cmd>Neotree filesystem toggle left<CR>', { silent = true, desc = 'Toggle neo-tree' })
 vim.keymap.set('x', 'p', 'p:let @+=@0<CR>:let @"=@0<CR>', { silent = true, desc = 'Dont copy replaced text' })
 
 vim.keymap.set('n', 'j', 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true, desc = 'Move down the cursor' })
