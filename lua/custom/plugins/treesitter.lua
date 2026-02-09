@@ -1,8 +1,9 @@
 return {
   {
     'nvim-treesitter/nvim-treesitter',
+    build = ':TSUpdate',
     config = function()
-      local filetypes = {
+      local languages = {
         'bash',
         'c',
         'cpp',
@@ -24,13 +25,25 @@ return {
         'vue',
         'yaml',
       }
-
-      require('nvim-treesitter').install(filetypes)
+      local enabled_languages = {}
+      for _, language in ipairs(languages) do
+        enabled_languages[language] = true
+      end
 
       vim.api.nvim_create_autocmd('FileType', {
-        pattern = filetypes,
-        callback = function()
-          vim.treesitter.start()
+        pattern = '*',
+        callback = function(args)
+          local filetype = vim.bo[args.buf].filetype
+          if filetype == '' then
+            return
+          end
+
+          local language = vim.treesitter.language.get_lang(filetype) or filetype
+          if not enabled_languages[language] then
+            return
+          end
+
+          pcall(vim.treesitter.start, args.buf, language)
         end,
       })
     end,
