@@ -1,9 +1,13 @@
 return {
   {
-    'rebelot/kanagawa.nvim',
-    lazy = false,
+    'alexfertel/kintsugi.nvim',
     priority = 1000,
-    opts = {},
-    config = function() vim.cmd.colorscheme 'kanagawa-dragon' end,
+    config = function()
+      require('kintsugi').setup {
+        style = 'flared', -- "dark" | "flared" | "light"
+        transparent = false,
+      }
+      vim.cmd.colorscheme 'kintsugi'
+    end,
   },
 }
