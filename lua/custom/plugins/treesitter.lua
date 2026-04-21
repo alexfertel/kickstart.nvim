@@ -3,6 +3,8 @@ return {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
     config = function()
+      local treesitter = require 'nvim-treesitter'
+      local install_dir = vim.fn.stdpath 'data' .. '/site'
       local languages = {
         'bash',
         'c',
@@ -25,6 +27,25 @@ return {
         'vue',
         'yaml',
       }
+
+      treesitter.setup { install_dir = install_dir }
+
+      local installed_languages = {}
+      for _, language in ipairs(treesitter.get_installed 'parsers') do
+        installed_languages[language] = true
+      end
+
+      local missing_languages = {}
+      for _, language in ipairs(languages) do
+        if not installed_languages[language] then
+          table.insert(missing_languages, language)
+        end
+      end
+
+      if #missing_languages > 0 then
+        treesitter.install(missing_languages)
+      end
+
       local enabled_languages = {}
       for _, language in ipairs(languages) do
         enabled_languages[language] = true

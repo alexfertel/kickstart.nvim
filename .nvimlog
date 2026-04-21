@@ -1,0 +1,2 @@
+WRN 2026-03-01T19:05:05.868 ?.88418    server_start:199: Failed to start server: operation not permitted: /var/folders/_5/cvpw63ss7t1918z30fc1yfp00000gp/T/nvim.alexfertel/VFObZm/nvim.88418.0
+WRN 2026-03-01T19:05:19.624 ?.89118    server_start:199: Failed to start server: operation not permitted: /var/folders/_5/cvpw63ss7t1918z30fc1yfp00000gp/T/nvim.alexfertel/wuTPzH/nvim.89118.0
