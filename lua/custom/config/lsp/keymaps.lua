@@ -13,7 +13,10 @@ function M.on_attach(event)
   map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame (compat)')
   map('<leader>ca', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
   map('K', vim.lsp.buf.hover, 'Hover Documentation')
+  map('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
+  map('grd', vim.lsp.buf.definition, '[G]oto [D]efinition')
   map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
+  map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
   local client = vim.lsp.get_client_by_id(event.data.client_id)
   if client and client:supports_method('textDocument/documentHighlight', event.buf) then
